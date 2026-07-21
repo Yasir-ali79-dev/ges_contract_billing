@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_account_contract_override" model="res.groups">
+        <field name="name">Accounting Manager - Contract Override</field>
+        <field name="category_id" ref="base.module_category_accounting_accounting"/>
+        <field name="implied_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+    </record>
+
+    <record id="contract_contract_company_rule" model="ir.rule">
+        <field name="name">Contract: multi-company</field>
+        <field name="model_id" ref="model_contract_contract"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

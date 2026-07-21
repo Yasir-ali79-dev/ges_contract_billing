@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_contract" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.contract</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@id='header_left_group']/div[@class='o_col']" position="after">
+                <field name="contract_id"
+                       invisible="move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')"
+                       options="{'no_create': True}"/>
+                <field name="x_force_post_expired"
+                       invisible="move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund') or not contract_id"
+                       groups="ges_contract_billing.group_account_contract_override"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

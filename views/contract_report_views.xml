@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_contract_report_line_list" model="ir.ui.view">
+        <field name="name">contract.report.line.list</field>
+        <field name="model">contract.report.line</field>
+        <field name="arch" type="xml">
+            <list string="Contracts P&amp;L" create="false" edit="false" delete="false">
+                <field name="contract_id"/>
+                <field name="partner_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="total_invoiced" sum="Total Invoiced"/>
+                <field name="total_billed" sum="Total Billed"/>
+                <field name="net_margin" sum="Net Margin"
+                       decoration-danger="net_margin &lt; 0"
+                       decoration-success="net_margin &gt; 0"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_contract_report_line_search" model="ir.ui.view">
+        <field name="name">contract.report.line.search</field>
+        <field name="model">contract.report.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="contract_id"/>
+                <field name="partner_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_contract_moves_drilldown" model="ir.actions.act_window">
+        <field name="name">Contract Moves</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('contract_id', '=', active_id), ('state', '=', 'posted'), ('move_type', 'in', ['out_invoice','out_refund','in_invoice','in_refund'])]</field>
+        <field name="context">{'default_contract_id': active_id}</field>
+    </record>
+
+    <record id="view_contract_report_line_form" model="ir.ui.view">
+        <field name="name">contract.report.line.form</field>
+        <field name="model">contract.report.line</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="contract_id"/>
+                            <field name="partner_id"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="total_invoiced"/>
+                            <field name="total_billed"/>
+                            <field name="net_margin"/>
+                        </group>
+                    </group>
+                    <div>
+                        <button name="%(action_contract_moves_drilldown)d"
+                                type="action"
+                                string="View Source Moves"
+                                class="btn btn-primary"
+                                context="{'active_id': contract_id}"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_contract_report" model="ir.actions.act_window">
+        <field name="name">Contracts P&amp;L</field>
+        <field name="res_model">contract.report.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No contract data to report yet. Post invoices or bills linked to contracts to see results.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_contract_report"
+              name="Contracts P&amp;L"
+              parent="account.menu_finance_reports"
+              action="action_contract_report"
+              sequence="99"
+              groups="account.group_account_manager"/>
+</odoo>

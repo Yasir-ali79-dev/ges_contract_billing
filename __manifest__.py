@@ -1,0 +1,20 @@
+{
+    'name': 'GES Contract Billing',
+    'version': '18.0.1.0.0',
+    'category': 'Accounting/Accounting',
+    'summary': 'Contract-based invoicing controls on customer invoices and vendor bills',
+    'author': 'GES Logistics Candidate',
+    'license': 'LGPL-3',
+    'depends': ['accountant'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'views/contract_views.xml',
+        'views/account_move_views.xml',
+        'views/contract_report_views.xml',
+        'report/contract_statement_report.xml',
+        'data/ir_cron.xml',
+    ],
+    'installable': True,
+    'application': False,
+}

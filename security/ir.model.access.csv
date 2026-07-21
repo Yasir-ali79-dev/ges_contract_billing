@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_contract_contract_user,contract.contract.user,model_contract_contract,account.group_account_invoice,1,1,1,0
+access_contract_contract_manager,contract.contract.manager,model_contract_contract,account.group_account_manager,1,1,1,1
+access_contract_report_line_manager,contract.report.line.manager,model_contract_report_line,account.group_account_manager,1,0,0,0
